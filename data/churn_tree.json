@@ -1,0 +1,52 @@
+{
+  "feature": "Recency",
+  "threshold": 116.0,
+  "left": {
+    "feature": "Monetary",
+    "threshold": 2048.9649658203125,
+    "left": {
+      "feature": "Recency",
+      "threshold": 50.5,
+      "left": {
+        "churn_prob": 0.37
+      },
+      "right": {
+        "churn_prob": 0.523
+      }
+    },
+    "right": {
+      "feature": "Frequency",
+      "threshold": 7.5,
+      "left": {
+        "churn_prob": 0.287
+      },
+      "right": {
+        "churn_prob": 0.111
+      }
+    }
+  },
+  "right": {
+    "feature": "Recency",
+    "threshold": 356.5,
+    "left": {
+      "feature": "Frequency",
+      "threshold": 2.5,
+      "left": {
+        "churn_prob": 0.738
+      },
+      "right": {
+        "churn_prob": 0.548
+      }
+    },
+    "right": {
+      "feature": "Monetary",
+      "threshold": 564.4400024414062,
+      "left": {
+        "churn_prob": 0.913
+      },
+      "right": {
+        "churn_prob": 0.831
+      }
+    }
+  }
+}

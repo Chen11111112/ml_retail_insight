@@ -1,0 +1,11 @@
+node_modules/
+.next/
+next-env.d.ts
+*.tsbuildinfo
+
+# 金鑰不能推上 GitHub（第六章）
+.env
+.env*.local
+
+# 交易資料庫有幾十 MB，不要推上 GitHub（第五章）
+data/retail.db
