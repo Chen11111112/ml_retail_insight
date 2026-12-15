@@ -79,6 +79,42 @@ p { margin: 0; }
 .nav-link { padding: 8px 12px; border-radius: 8px; font-size: 14px; font-weight: 500; color: var(--text-muted); }
 .nav-link:hover { color: var(--ink); text-decoration: none; background: rgba(255, 255, 255, 0.55); }
 
+/* Tool Calling 按鈕與彈出清單（以 .site-nav 為定位基準，手機上才不會超出畫面） */
+.site-header { position: relative; z-index: 20; }
+.site-nav { position: relative; }
+.nav-tools {
+  display: inline-flex; align-items: center; gap: 6px; border: 0; background: transparent;
+  font-family: inherit; cursor: pointer;
+}
+.nav-tools[aria-expanded="true"] { color: var(--ink); background: rgba(255, 255, 255, 0.7); }
+.nav-tools svg:last-child { transition: transform 0.15s; }
+.nav-tools[aria-expanded="true"] svg:last-child { transform: rotate(180deg); }
+.nav-count {
+  min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px; background: var(--accent-soft);
+  color: var(--accent); font-size: 11px; font-weight: 700; display: grid; place-items: center;
+}
+.popover {
+  position: absolute; top: calc(100% + 10px); right: 0; z-index: 30;
+  width: min(400px, calc(100vw - 32px)); max-height: min(70vh, 560px); overflow-y: auto;
+  background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--line); border-radius: 16px;
+  box-shadow: 0 24px 48px rgba(20, 26, 46, 0.14); padding: 16px;
+  animation: pop 0.16s ease-out both; transform-origin: top right;
+}
+@keyframes pop {
+  from { opacity: 0; transform: translateY(-6px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+.popover-head { display: flex; flex-direction: column; gap: 2px; margin-bottom: 12px; }
+.popover-head strong { font-family: var(--font-display), var(--font-cjk); font-size: 16px; color: var(--ink); }
+.popover-head small { font-size: 12px; color: var(--text-muted); }
+.popover-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; }
+.popover-list li { display: flex; flex-direction: column; gap: 4px; padding: 10px 0; border-top: 1px solid var(--line); }
+.popover-list code { font-size: 13px; font-weight: 700; color: var(--ink); }
+.popover-list small { color: var(--text-muted); font-size: 13px; line-height: 1.6; }
+.popover-list li.locked code, .popover-list li.locked small { opacity: 0.55; }
+.popover-foot { margin-top: 4px; padding-top: 10px; border-top: 1px solid var(--line); font-size: 12px; color: var(--text-muted); }
+
 .site-footer {
   border-top: 1px solid var(--line); padding: 20px 32px; text-align: center;
   font-size: 12px; color: var(--text-muted);
@@ -275,12 +311,6 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
   max-height: 260px; overflow: auto; margin: 8px 0 0;
 }
 
-/* 工具清單 */
-.tool-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px 20px; }
-.tool-list li { display: flex; flex-direction: column; gap: 2px; align-items: flex-start; }
-.tool-list code { font-size: 13px; font-weight: 700; color: var(--ink); }
-.tool-list small { color: var(--text-muted); font-size: 13px; }
-.tool-list li.locked code, .tool-list li.locked small { opacity: 0.55; }
 
 /* ===== 小工具 ===== */
 .row-between { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
@@ -305,6 +335,7 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
   .stat-value { font-size: 24px; }
 }
 @media (max-width: 480px) {
-  .nav-link { display: none; } /* 手機只留「開始提問」 */
+  .nav-link:not(.nav-tools) { display: none; } /* 手機只留 Tool Calling 與「開始提問」 */
+  .nav-tools-label { display: none; }
   .grid-4 { grid-template-columns: 1fr 1fr; }
 }

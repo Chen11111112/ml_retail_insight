@@ -8,7 +8,7 @@ import { FEATURE_LABELS, formatFeature, formatMoney, formatPercent } from "@/lib
 import { DecisionPath, RiskBadge } from "@/components/Risk";
 
 // 每個工具的中文名稱，以及背後是哪一個模型
-const TOOL_INFO: Record<string, { label: string; model: string }> = {
+export const TOOL_INFO: Record<string, { label: string; model: string }> = {
   get_customer_profile: { label: "查詢顧客檔案", model: "K-means 分群 + 決策樹" },
   list_high_risk_customers: { label: "找出最可能流失的顧客", model: "決策樹" },
   recommend_products: { label: "推薦商品給顧客", model: "協同過濾" },
