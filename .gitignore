@@ -9,4 +9,5 @@ next-env.d.ts
 
 # 交易資料庫有幾十 MB，不要推上 GitHub（第五章）
 data/retail.db
+
 .claude/
