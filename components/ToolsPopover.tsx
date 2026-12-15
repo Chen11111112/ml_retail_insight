@@ -36,7 +36,6 @@ export default function ToolsPopover({ tools, database }: { tools: ToolSummary[]
     <div ref={wrapRef} className="tools-pop">
       <button ref={buttonRef} type="button" className="nav-link nav-tools" aria-expanded={open}
         aria-controls={panelId} onClick={() => setOpen((v) => !v)}>
-        <ToolIcon size={16} />
         <span className="nav-tools-label">Tool Calling</span>
         <span className="nav-count">{tools.length}</span>
         <ChevronIcon size={14} />
